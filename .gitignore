@@ -1,0 +1,54 @@
+# Go build outputs
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Dependency directories
+/vendor/
+/pkg/mod/
+/pkg/sumdb/
+
+# Generated files
+*.gen.go
+*_gen.go
+
+# Logs and runtime files
+*.log
+*.pid
+*.seed
+
+# Environment files
+.env
+.env.*
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage and test reports
+coverage.out
+*.coverprofile
+
+# Docker
+docker-compose.override.yml
+
+# Ignore markdown files except docs/ and README.md
+*.md
+!README.md
+!docs/
+!docs/**/*.md
+
+# Misc
+*.tmp
+*.temp
