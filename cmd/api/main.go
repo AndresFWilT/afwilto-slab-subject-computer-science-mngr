@@ -23,6 +23,20 @@ import (
 	huffmanusecase "github.com/afwilto/computer-science-mngr/internal/huffman/app/usecase"
 	avlcursorhttp "github.com/afwilto/computer-science-mngr/internal/avlcursor/adapter/in/http"
 	avlcursorusecase "github.com/afwilto/computer-science-mngr/internal/avlcursor/app/usecase"
+	cphttp    "github.com/afwilto/computer-science-mngr/internal/criticalpath/adapter/in/http"
+	cpusecase "github.com/afwilto/computer-science-mngr/internal/criticalpath/app/usecase"
+	tthttp    "github.com/afwilto/computer-science-mngr/internal/truthtable/adapter/in/http"
+	ttusecase "github.com/afwilto/computer-science-mngr/internal/truthtable/app/usecase"
+	graphhttp    "github.com/afwilto/computer-science-mngr/internal/graphalgo/adapter/in/http"
+	graphusecase "github.com/afwilto/computer-science-mngr/internal/graphalgo/app/usecase"
+	gthttp    "github.com/afwilto/computer-science-mngr/internal/graphtraversal/adapter/in/http"
+	gtusecase "github.com/afwilto/computer-science-mngr/internal/graphtraversal/app/usecase"
+	hdhttp    "github.com/afwilto/computer-science-mngr/internal/hashdispersion/adapter/in/http"
+	hdusecase "github.com/afwilto/computer-science-mngr/internal/hashdispersion/app/usecase"
+	hfhttp    "github.com/afwilto/computer-science-mngr/internal/hashfunction/adapter/in/http"
+	hfusecase "github.com/afwilto/computer-science-mngr/internal/hashfunction/app/usecase"
+	tshttp    "github.com/afwilto/computer-science-mngr/internal/toposort/adapter/in/http"
+	tsusecase "github.com/afwilto/computer-science-mngr/internal/toposort/app/usecase"
 )
 
 // main is the composition root: the only place that knows concrete adapter types.
@@ -80,6 +94,38 @@ func main() {
 		avlcursorusecase.NewDeleteFromCursorService(),
 	)
 
+	// ── Critical Path bounded context ─────────────────────────────────────────
+	cpH := cphttp.NewHandler(cpusecase.NewComputeService())
+
+	// ── Truth Table bounded context ────────────────────────────────────────────
+	ttH := tthttp.NewHandler(ttusecase.NewGenerateService())
+
+	// ── Graph Algorithms bounded context ──────────────────────────────────────
+	graphH := graphhttp.NewHandler(
+		graphusecase.NewShortestPathService(),
+		graphusecase.NewMSTService(),
+		graphusecase.NewKruskalMSTService(),
+	)
+
+	// ── Graph Traversal bounded context ───────────────────────────────────────
+	gtH := gthttp.NewHandler(
+		gtusecase.NewBFSService(),
+		gtusecase.NewDFSService(),
+	)
+
+	// ── Hash Dispersion bounded context ───────────────────────────────────────
+	hdH := hdhttp.NewHandler(
+		hdusecase.NewDisperseService(),
+		hdusecase.NewRemoveService(),
+		hdusecase.NewSearchService(),
+	)
+
+	// ── Hash Function bounded context ─────────────────────────────────────────
+	hfH := hfhttp.NewHandler(hfusecase.NewComputeService())
+
+	// ── Topological Sort bounded context ──────────────────────────────────────
+	tsH := tshttp.NewHandler(tsusecase.NewSortService())
+
 	// ── Shared mux — one CORS wrapper for all bounded contexts ────────────────
 	mux := http.NewServeMux()
 	rbthttp.Register(mux, rbtH)
@@ -90,6 +136,13 @@ func main() {
 	lcrshttp.Register(mux, lcrsH)
 	huffmanhttp.Register(mux, huffmanH)
 	avlcursorhttp.Register(mux, avlcursorH)
+	cphttp.Register(mux, cpH)
+	tthttp.Register(mux, ttH)
+	graphhttp.Register(mux, graphH)
+	gthttp.Register(mux, gtH)
+	hdhttp.Register(mux, hdH)
+	hfhttp.Register(mux, hfH)
+	tshttp.Register(mux, tsH)
 
 	router := corsMiddleware(mux)
 
